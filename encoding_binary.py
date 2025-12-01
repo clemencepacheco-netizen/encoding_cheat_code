@@ -1,14 +1,10 @@
 def encode(solutions: list[int]) -> list[int]:
-    code = [0] * 10
-    # Don't change anything above this line
-    # ==========================
-
-    # TODO Add your solution here.
     """This function splits the original solutions into five quarters of 4 indices each. 
     The parity bit of each quarter is calculated and stored in code, alongside the value of the 
     last index of each quarter. e.g., a quarter with value 0100 would be coded as 1,0 where 1= the parity bit 
     and 0 = the value of the last index. 
     """
+    code = [0] * 10
     # split the solutions into 5 quadruples
     quadruples = [solutions[i:i + 4] for i in range(0, len(solutions), 4)]
     i = 0
@@ -25,20 +21,14 @@ def encode(solutions: list[int]) -> list[int]:
             case _:
                 code[i+1] = q[3] 
         i+=2
-    # ==========================
-    # Don't change anything below this line
     return code
 
 def decode(message: list[int]) -> list[int]:    
-    solutions = [0] * 20
-    # Don't change anything above this line
-    # ==========================
-
-    # TODO Add your solution here.
     """This function takes the encoded message and evalues it in pairs. Each pair represents information on 4 answers 
     from the original solutions. the first index of the pair is the parity bit, and the second is the value of 
     the quadruple's last index. From this information, the function is able to reconstruct the solutions based on predetermined guesses
     made to maximise correctness."""  
+    solutions = [0] * 20
     a = 0 
     for i in range (0, 9, 2):
         match message[i]: # look at parity bit first
@@ -55,6 +45,4 @@ def decode(message: list[int]) -> list[int]:
                     case 1:
                         solutions[a:a+4] = [1, 1, 1, 1]
         a += 4 # increment to fill all indices of solutions[]
-    # ==========================
-    # Don't change anything below this line
     return solutions
